@@ -33,3 +33,28 @@ Open `loop.html` beside the scores after unpacking the whole bundle. The player 
 Use [Schism Tracker 20240129](https://github.com/schismtracker/schismtracker/releases/tag/20240129) for the cross-player suite, as documented in [COVERAGE.md](../schism-chipgen/docs/COVERAGE.md). After a key-off, the carry test measures about −7.8 dB on the 20250313 Debian package and upstream 20261102. It expects the envelope to restart within 0.5 dB. Bathysphere does not set the carry flag.
 
 Для тестов с двумя проигрывателями выберите версию 20240129. В более новых версиях после отпускания ноты меняется поведение огибающей с флагом carry. В Bathysphere этот флаг не используется.
+
+## Older Mega Drive logs / Старые записи Mega Drive
+
+For Genesis VGM/VGZ files with a short header, including the Soleil Plaza log, use the command below with your own input file and a new output path. Chipgen's standard header reader can interpret music at offset 0x50 as an OPL clock. This helper pads the header in memory and updates the offsets before handing the unchanged commands to Chipgen.
+
+Если у VGM короткий заголовок, стандартный проигрыватель может принять музыку за частоту OPL. Команда ниже дополняет заголовок в памяти и воспроизводит исходные команды в Chipgen. Укажите собственный файл и свободный путь для WAV.
+
+```sh
+python3 astra63/legacy_vgm.py input.vgz reference.wav
+```
+
+## Measured listening loop / Измерения при сведении
+
+Optional setup for Linux x86-64 with Python 3.12. The commands below use a separate Essentia wheel environment for the Chipgen hearing plugin. The plugin measures files locally. To compare versions, save a copy before re-rendering and pass both WAV paths to `measure.py`. Use `--timbre` for the spectral analysis. The browser loop can be used separately.
+
+Дополнительный анализ выполняется локально. Сохраните прежний WAV перед рендером и передайте обе версии в `measure.py`. Ключ `--timbre` добавит спектральный анализ. Эти измерения не подтверждают прослушивание моделью.
+
+```sh
+python3 -m venv ../hearing
+../hearing/bin/pip install --only-binary=:all: essentia==2.1b6.dev1389 numpy==1.26.4 six==1.17.0 pyyaml==6.0.4
+export CHIPGEN_HEARING_PYTHON="$PWD/../hearing/bin/python"
+export CHIPGEN_HEARING_CACHE="$PWD/output/hearing-cache"
+python3 tests/run_tests.py test_hearing
+python3 astra63/measure.py output/RainRelay.wav output/FerricRun.wav output/Bathysphere.wav output/SunlitOrchard.wav
+```
