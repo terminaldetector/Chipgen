@@ -1,0 +1,661 @@
+{
+ "format": "schism-sidecar/1",
+ "module": {
+  "file": "Bathysphere.it",
+  "title": "Bathysphere",
+  "channels_used": 12,
+  "speed": 6,
+  "tempo": 126,
+  "seconds": 152.38,
+  "mix_volume": 94,
+  "global_volume": 128,
+  "pan_separation": 100,
+  "patterns": 20,
+  "orders": 20,
+  "peak": {
+   "before": 0.455,
+   "after": 0.89,
+   "target": 0.89,
+   "mix_volume": [
+    48,
+    94
+   ],
+   "engine": "libopenmpt"
+  }
+ },
+ "preset": null,
+ "notes": [],
+ "instruments": [
+  {
+   "number": 1,
+   "name": "Drum Kit",
+   "kit": true,
+   "nna": "cut",
+   "dct": "off",
+   "dca": "cut",
+   "fadeout": 0,
+   "gain": 128,
+   "pan": null,
+   "filter": null,
+   "envelopes": {
+    "volume": false,
+    "pan": false,
+    "pitch": false
+   },
+   "samples": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "keys": [
+    {
+     "from": "C-2",
+     "to": "C-2",
+     "sample": 1,
+     "sample_name": "kick"
+    },
+    {
+     "from": "D-2",
+     "to": "D-2",
+     "sample": 2,
+     "sample_name": "snare"
+    },
+    {
+     "from": "D#2",
+     "to": "D#2",
+     "sample": 3,
+     "sample_name": "clap"
+    },
+    {
+     "from": "F#2",
+     "to": "F#2",
+     "sample": 4,
+     "sample_name": "hat"
+    },
+    {
+     "from": "A#2",
+     "to": "A#2",
+     "sample": 5,
+     "sample_name": "ohat"
+    }
+   ],
+   "recipe": {
+    "kit": {
+     "C-2": {
+      "sample": "kick",
+      "wave": "kick",
+      "params": {
+       "len": 0.34,
+       "start": 165.0,
+       "end": 44.0,
+       "sweep": 0.045,
+       "decay": 0.11,
+       "drive": 1.6
+      }
+     },
+     "D-2": {
+      "sample": "snare",
+      "wave": "snare",
+      "params": {
+       "len": 0.3,
+       "tone": 185.0,
+       "seed": 2
+      }
+     },
+     "D#2": {
+      "sample": "clap",
+      "wave": "clap",
+      "params": {
+       "len": 0.28,
+       "seed": 4
+      }
+     },
+     "F#2": {
+      "sample": "hat",
+      "wave": "hat",
+      "params": {
+       "len": 0.075,
+       "decay": 0.022,
+       "seed": 3
+      }
+     },
+     "A#2": {
+      "sample": "ohat",
+      "wave": "openhat",
+      "params": {
+       "len": 0.45,
+       "decay": 0.14,
+       "seed": 3
+      }
+     }
+    }
+   }
+  },
+  {
+   "number": 2,
+   "name": "Saw Bass",
+   "kit": false,
+   "nna": "cut",
+   "dct": "off",
+   "dca": "cut",
+   "fadeout": 60,
+   "gain": 51,
+   "pan": null,
+   "filter": {
+    "cutoff": 127,
+    "resonance": 60,
+    "envelope": true
+   },
+   "envelopes": {
+    "volume": false,
+    "pan": false,
+    "pitch": false
+   },
+   "samples": [
+    6,
+    7,
+    8
+   ],
+   "keys": [
+    {
+     "from": "C-0",
+     "to": "B-1",
+     "sample": 6,
+     "sample_name": "Saw Bass saw"
+    },
+    {
+     "from": "C-2",
+     "to": "B-2",
+     "sample": 7,
+     "sample_name": "Saw Bass saw"
+    },
+    {
+     "from": "C-3",
+     "to": "B-9",
+     "sample": 8,
+     "sample_name": "Saw Bass saw"
+    }
+   ],
+   "recipe": {
+    "wave": "saw",
+    "params": {},
+    "octaves": [
+     1,
+     3
+    ]
+   }
+  },
+  {
+   "number": 3,
+   "name": "Glass Pad",
+   "kit": false,
+   "nna": "fade",
+   "dct": "off",
+   "dca": "cut",
+   "fadeout": 36,
+   "gain": 90,
+   "pan": null,
+   "filter": {
+    "cutoff": 80,
+    "resonance": 12,
+    "envelope": false
+   },
+   "envelopes": {
+    "volume": true,
+    "pan": true,
+    "pitch": false
+   },
+   "samples": [
+    9
+   ],
+   "keys": [
+    {
+     "from": "C-0",
+     "to": "B-9",
+     "sample": 9,
+     "sample_name": "Glass Pad pad"
+    }
+   ],
+   "recipe": {
+    "wave": "pad",
+    "params": {
+     "voices": 5,
+     "detune": 13.0,
+     "secs": 3.0,
+     "shape": "saw",
+     "base": 49,
+     "seed": 7
+    },
+    "octaves": [
+     1,
+     7
+    ]
+   }
+  },
+  {
+   "number": 4,
+   "name": "Sharp Lead",
+   "kit": false,
+   "nna": "cut",
+   "dct": "off",
+   "dca": "cut",
+   "fadeout": 48,
+   "gain": 90,
+   "pan": null,
+   "filter": {
+    "cutoff": 100,
+    "resonance": 25,
+    "envelope": false
+   },
+   "envelopes": {
+    "volume": true,
+    "pan": false,
+    "pitch": false
+   },
+   "samples": [
+    10,
+    11,
+    12,
+    13,
+    14
+   ],
+   "keys": [
+    {
+     "from": "C-0",
+     "to": "B-3",
+     "sample": 10,
+     "sample_name": "Sharp Lead pulse"
+    },
+    {
+     "from": "C-4",
+     "to": "B-4",
+     "sample": 11,
+     "sample_name": "Sharp Lead pulse"
+    },
+    {
+     "from": "C-5",
+     "to": "B-5",
+     "sample": 12,
+     "sample_name": "Sharp Lead pulse"
+    },
+    {
+     "from": "C-6",
+     "to": "B-6",
+     "sample": 13,
+     "sample_name": "Sharp Lead pulse"
+    },
+    {
+     "from": "C-7",
+     "to": "B-9",
+     "sample": 14,
+     "sample_name": "Sharp Lead pulse"
+    }
+   ],
+   "recipe": {
+    "wave": "pulse",
+    "params": {
+     "duty": 0.3
+    },
+    "octaves": [
+     3,
+     7
+    ]
+   }
+  },
+  {
+   "number": 5,
+   "name": "Glass Pluck",
+   "kit": false,
+   "nna": "cont",
+   "dct": "note",
+   "dca": "cut",
+   "fadeout": 0,
+   "gain": 100,
+   "pan": null,
+   "filter": null,
+   "envelopes": {
+    "volume": false,
+    "pan": false,
+    "pitch": false
+   },
+   "samples": [
+    15
+   ],
+   "keys": [
+    {
+     "from": "C-0",
+     "to": "B-9",
+     "sample": 15,
+     "sample_name": "Glass Pluck pluck"
+    }
+   ],
+   "recipe": {
+    "wave": "pluck",
+    "params": {
+     "root": 61,
+     "len": 1.2,
+     "damp": 0.996,
+     "bright": 9000.0,
+     "seed": 5
+    },
+    "octaves": [
+     1,
+     7
+    ]
+   }
+  },
+  {
+   "number": 6,
+   "name": "Bell",
+   "kit": false,
+   "nna": "cont",
+   "dct": "off",
+   "dca": "cut",
+   "fadeout": 0,
+   "gain": 50,
+   "pan": 44,
+   "filter": null,
+   "envelopes": {
+    "volume": false,
+    "pan": false,
+    "pitch": false
+   },
+   "samples": [
+    16
+   ],
+   "keys": [
+    {
+     "from": "C-0",
+     "to": "B-9",
+     "sample": 16,
+     "sample_name": "Bell bell"
+    }
+   ],
+   "recipe": {
+    "wave": "bell",
+    "params": {
+     "len": 2.4
+    },
+    "octaves": [
+     1,
+     7
+    ]
+   }
+  },
+  {
+   "number": 7,
+   "name": "Riser",
+   "kit": false,
+   "nna": "cut",
+   "dct": "off",
+   "dca": "cut",
+   "fadeout": 0,
+   "gain": 128,
+   "pan": null,
+   "filter": {
+    "cutoff": 127,
+    "resonance": 60,
+    "envelope": true
+   },
+   "envelopes": {
+    "volume": true,
+    "pan": false,
+    "pitch": false
+   },
+   "samples": [
+    17
+   ],
+   "keys": [
+    {
+     "from": "C-0",
+     "to": "B-9",
+     "sample": 17,
+     "sample_name": "Riser noise"
+    }
+   ],
+   "recipe": {
+    "wave": "noise",
+    "params": {
+     "len": 1.0,
+     "color": "white",
+     "seed": 8
+    },
+    "octaves": [
+     1,
+     7
+    ]
+   }
+  }
+ ],
+ "samples": [
+  {
+   "number": 1,
+   "name": "kick",
+   "frames": 14994,
+   "bits": 16,
+   "channels": 1,
+   "c5speed": 44100,
+   "volume": 64,
+   "loop": null,
+   "sustain_loop": null
+  },
+  {
+   "number": 2,
+   "name": "snare",
+   "frames": 13230,
+   "bits": 16,
+   "channels": 1,
+   "c5speed": 44100,
+   "volume": 64,
+   "loop": null,
+   "sustain_loop": null
+  },
+  {
+   "number": 3,
+   "name": "clap",
+   "frames": 12348,
+   "bits": 16,
+   "channels": 1,
+   "c5speed": 44100,
+   "volume": 46,
+   "loop": null,
+   "sustain_loop": null
+  },
+  {
+   "number": 4,
+   "name": "hat",
+   "frames": 3307,
+   "bits": 16,
+   "channels": 1,
+   "c5speed": 44100,
+   "volume": 48,
+   "loop": null,
+   "sustain_loop": null
+  },
+  {
+   "number": 5,
+   "name": "ohat",
+   "frames": 19845,
+   "bits": 16,
+   "channels": 1,
+   "c5speed": 44100,
+   "volume": 46,
+   "loop": null,
+   "sustain_loop": null
+  },
+  {
+   "number": 6,
+   "name": "Saw Bass saw",
+   "frames": 1024,
+   "bits": 16,
+   "channels": 1,
+   "c5speed": 535809,
+   "volume": 60,
+   "loop": {
+    "begin": 0,
+    "end": 1024,
+    "mode": "forward"
+   },
+   "sustain_loop": null
+  },
+  {
+   "number": 7,
+   "name": "Saw Bass saw",
+   "frames": 512,
+   "bits": 16,
+   "channels": 1,
+   "c5speed": 267905,
+   "volume": 60,
+   "loop": {
+    "begin": 0,
+    "end": 512,
+    "mode": "forward"
+   },
+   "sustain_loop": null
+  },
+  {
+   "number": 8,
+   "name": "Saw Bass saw",
+   "frames": 256,
+   "bits": 16,
+   "channels": 1,
+   "c5speed": 133952,
+   "volume": 60,
+   "loop": {
+    "begin": 0,
+    "end": 256,
+    "mode": "forward"
+   },
+   "sustain_loop": null
+  },
+  {
+   "number": 9,
+   "name": "Glass Pad pad",
+   "frames": 132300,
+   "bits": 16,
+   "channels": 1,
+   "c5speed": 88200,
+   "volume": 36,
+   "loop": {
+    "begin": 0,
+    "end": 132300,
+    "mode": "forward"
+   },
+   "sustain_loop": null
+  },
+  {
+   "number": 10,
+   "name": "Sharp Lead pulse",
+   "frames": 256,
+   "bits": 16,
+   "channels": 1,
+   "c5speed": 133952,
+   "volume": 42,
+   "loop": {
+    "begin": 0,
+    "end": 256,
+    "mode": "forward"
+   },
+   "sustain_loop": null
+  },
+  {
+   "number": 11,
+   "name": "Sharp Lead pulse",
+   "frames": 128,
+   "bits": 16,
+   "channels": 1,
+   "c5speed": 66976,
+   "volume": 42,
+   "loop": {
+    "begin": 0,
+    "end": 128,
+    "mode": "forward"
+   },
+   "sustain_loop": null
+  },
+  {
+   "number": 12,
+   "name": "Sharp Lead pulse",
+   "frames": 64,
+   "bits": 16,
+   "channels": 1,
+   "c5speed": 33488,
+   "volume": 42,
+   "loop": {
+    "begin": 0,
+    "end": 64,
+    "mode": "forward"
+   },
+   "sustain_loop": null
+  },
+  {
+   "number": 13,
+   "name": "Sharp Lead pulse",
+   "frames": 64,
+   "bits": 16,
+   "channels": 1,
+   "c5speed": 33488,
+   "volume": 42,
+   "loop": {
+    "begin": 0,
+    "end": 64,
+    "mode": "forward"
+   },
+   "sustain_loop": null
+  },
+  {
+   "number": 14,
+   "name": "Sharp Lead pulse",
+   "frames": 64,
+   "bits": 16,
+   "channels": 1,
+   "c5speed": 33488,
+   "volume": 42,
+   "loop": {
+    "begin": 0,
+    "end": 64,
+    "mode": "forward"
+   },
+   "sustain_loop": null
+  },
+  {
+   "number": 15,
+   "name": "Glass Pluck pluck",
+   "frames": 52920,
+   "bits": 16,
+   "channels": 1,
+   "c5speed": 44215,
+   "volume": 40,
+   "loop": null,
+   "sustain_loop": null
+  },
+  {
+   "number": 16,
+   "name": "Bell bell",
+   "frames": 105840,
+   "bits": 16,
+   "channels": 1,
+   "c5speed": 44100,
+   "volume": 34,
+   "loop": null,
+   "sustain_loop": null
+  },
+  {
+   "number": 17,
+   "name": "Riser noise",
+   "frames": 43218,
+   "bits": 16,
+   "channels": 1,
+   "c5speed": 44100,
+   "volume": 36,
+   "loop": {
+    "begin": 0,
+    "end": 43218,
+    "mode": "forward"
+   },
+   "sustain_loop": null
+  }
+ ]
+}
