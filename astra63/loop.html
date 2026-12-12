@@ -1,0 +1,33 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<title>Chipgen • Astra 63</title>
+<style>body{background:#121526;color:#f4eee1;font:18px system-ui;max-width:620px;margin:12vh auto;padding:20px}h1{color:#ffcd76}audio,select{width:100%;margin:16px 0}input,select,button{font:inherit;background:#242946;border:1px solid #7581a7;color:inherit;padding:8px;border-radius:6px}input{width:75px}button{cursor:pointer;color:#9fe8d1}p{color:#aebbd9}</style>
+<h1>Chipgen / Astra 63</h1>
+<select id="track" aria-label="Track"><option value="SunlitOrchard">MD • Sunlit Orchard</option><option value="FerricRun">MD • Ferric Run</option><option value="RainRelay">NES • Rain Relay</option><option value="Bathysphere">IT • Bathysphere</option></select>
+<audio controls id="player"></audio>
+<label>От / In <input id="lo" type="number" min="0" value="15" step=".1"></label>
+<label>До / Out <input id="hi" type="number" min="0" value="30" step=".1"></label>
+<button id="repeat">↻ Цикл / Loop</button>
+<button id="full">Весь / Full</button>
+<p id="msg">Секунды / Seconds</p>
+<script>
+const el=id=>document.getElementById(id),a=el('player'),track=el('track')
+let active=false,start,end
+let blob,version=0
+async function load(){
+  const request=++version,url='../output/'+track.value+'.wav'
+  active=false;a.pause();a.removeAttribute('src');a.load()
+  if(blob)URL.revokeObjectURL(blob)
+  el('msg').textContent='Секунды / Seconds'
+  if(location.protocol==='file:'){a.src=url;return}
+  const data=await (await fetch(url)).blob()
+  if(request===version){blob=URL.createObjectURL(data);a.src=blob}
+}
+track.onchange=load;load()
+el('repeat').onclick=()=>{start=Number(el('lo').value);end=Number(el('hi').value)
+if(!(start>=0&&end>start&&end<=a.duration)){el('msg').textContent='Проверьте границы / Check range';return}
+active=true;a.currentTime=start;a.play();el('msg').textContent='↻ '+start+' – '+end+' s'}
+el('full').onclick=()=>{active=false;a.currentTime=0;a.play();el('msg').textContent='▶'}
+a.onended=()=>{if(active){a.currentTime=start;a.play()}}
+setInterval(()=>{if(active&&!a.paused&&a.currentTime>=end)a.currentTime=start},15)
+a.onerror=()=>{el('msg').textContent='Нужны WAV в ../output/ • Render WAV files in ../output/'}
+</script></html>

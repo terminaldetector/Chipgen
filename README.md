@@ -1,5 +1,32 @@
 # chipgen — DefleMask для нейросетей
 
+## CHIPGEN_RELEASE_ASTRA63 · [English](README.en.md)
+
+**[Скачать музыку и исходники](https://github.com/terminaldetector/Chipgen/releases/tag/CHIPGEN_RELEASE_ASTRA63)** · [Партитуры](astra63) · [Schism Tracker](schism-chipgen/README.md)
+
+> **GPT-6.3 Astra и нативный слух**
+> Цель — дать модели полный цикл работы над музыкой. Она пишет партитуру, рендерит её в Chipgen, слушает фрагмент, сама правит ноты, тембры и баланс и сравнивает версии на слух. Для этого нужен реальный аудиовход модели. В этой сборке правки сделаны по партитурам, диагностике движка и измерениям сигнала. Нативное прослушивание моделью и доступность GPT-6.3 Astra не подтверждены.
+
+| Композиция | Платформа | Время | Исходник и экспорт |
+|---|---|---:|---|
+| Rain Relay | NES · RP2A03 | 2:34 | [TRK](astra63/RainRelay.trk), VGM |
+| Ferric Run | Mega Drive · YM2612 + PSG | 2:34 | [TRK](astra63/FerricRun.trk), VGM |
+| Bathysphere | Schism Tracker | 2:32 | [SCH](astra63/Bathysphere.sch), IT |
+| Sunlit Orchard | Mega Drive · 6/8 | 2:30 | [TRK](astra63/SunlitOrchard.trk), VGM |
+
+В распакованном комплекте откройте `astra63/loop.html`, выберите трек и задайте начало и конец цикла в секундах. В папке `output` лежат WAV и MP3 320 кбит/с. NSF движок не экспортирует. Модуль Bathysphere можно открыть в Schism Tracker и редактировать по каналам.
+
+Для сборки нужны Python 3.10+, компилятор C, FFmpeg с libmp3lame и libopenmpt. Установите также Schism Tracker для проверок во втором проигрывателе. В корне проекта выполните команды ниже. Последняя команда заново создаёт партитуры из Python и заменяет рендеры, поэтому сохраните ручные правки отдельно.
+
+```sh
+python3 python/build_cores.py
+python3 tests/run_tests.py
+(cd schism-chipgen && python3 tests/run_tests.py)
+sh astra63/render.sh
+```
+
+[Устройство релиза и команды для отдельных треков](astra63/README.md)
+
 Генеративный chiptune-движок поверх настоящей эмуляции YM2612 (FM, Sega
 Genesis/Mega Drive) и SN76489 (Sega PSG). Не синтезирует «под чиптюн» —
 управляет теми же регистрами, что и настоящий чип, через тот же протокол
