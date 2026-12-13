@@ -447,3 +447,15 @@ def test_replay_alignment_is_bounded_and_does_not_accumulate():
     # started. Accumulating error would put `late_lag` far from `early_lag`.
     assert abs(late_lag - early_lag) <= 4, \
         f"alignment drifted from {early_lag} to {late_lag} samples"
+
+
+def test_short_header_does_not_turn_music_into_an_opl_clock():
+    raw = bytearray(128)
+    raw[:4] = b'Vgm '
+    struct.pack_into('<I', raw, 8, 0x150)
+    struct.pack_into('<I', raw, 0x50, 575800872)
+    for offset in (0, 0x40, 0x53):
+        struct.pack_into('<I', raw, 0x34, offset - 0x34 if offset else 0)
+        assert vgm.read_header(raw)['opl_clock'] == 0
+    struct.pack_into('<I', raw, 0x34, 0x54 - 0x34)
+    assert vgm.read_header(raw)['opl_clock'] == 575800872

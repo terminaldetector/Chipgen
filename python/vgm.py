@@ -357,7 +357,7 @@ def read_header(path_or_bytes) -> dict:
         "file_size": len(raw),
         "psg_clock": struct.unpack_from("<I", raw, 0x0C)[0],
         "opl_clock": (struct.unpack_from("<I", raw, 0x50)[0]
-                      if len(raw) >= 0x54 else 0),
+                      if len(raw) >= 0x54 and data_offset + 0x34 >= 0x54 else 0),
         "ym2612_clock": struct.unpack_from("<I", raw, 0x2C)[0],
         "total_samples": struct.unpack_from("<I", raw, 0x18)[0],
         "duration": struct.unpack_from("<I", raw, 0x18)[0] / DEFAULT_SAMPLE_RATE,
