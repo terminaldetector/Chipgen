@@ -3,7 +3,9 @@
 [Русский](README.md) · [Download the music and source bundle](https://github.com/terminaldetector/Chipgen/releases/tag/CHIPGEN_RELEASE_ASTRA63) · [Score notation](START_HERE.md) · [Schism manual](schism-chipgen/README.md)
 
 > **GPT-6.3 Astra and native hearing**
-> The goal is a model that writes a score, renders it with Chipgen, listens to the result, adjusts notes, timbre and balance on its own, then listens again. That cycle requires an audio input the model can actually hear. These revisions used score review, engine diagnostics and signal measurements. Neither native listening nor the availability of GPT-6.3 Astra was verified here.
+> In this session the model listened to WAV excerpts, compared versions and revised the arrangements. Chipgen supports native listening via `input_audio`. GPT-6.3 Astra requires an audio endpoint that passes tone and musical probes. This specific API integration was not verified here. Essentia provides separate local measurements.
+
+**[New arrangements and A/B comparisons](astra63/REWORK.md)** · Low Orbit for Schism Tracker and Night Shift for Mega Drive.
 
 Chipgen drives the NES APU and Mega Drive FM and PSG emulators from text scores. Its Schism sibling builds editable Impulse Tracker modules with instruments generated from recipes. The two command lines remain independent.
 
