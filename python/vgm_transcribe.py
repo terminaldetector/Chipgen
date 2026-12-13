@@ -592,10 +592,6 @@ def infer_grid(notes, lpb: int = None):
     # Every divisor of a true row scores just as well, and the search runs
     # short-to-long, so taking the first-best returns the SHORTEST — on
     # exact onsets that is the 20 ms floor, which is not a row anyone
-    # wrote. Take the longest period that still explains the onsets.
-    # Every divisor of a true row scores just as well, and the search runs
-    # short-to-long, so taking the first-best returns the SHORTEST — on
-    # exact onsets that is the 20 ms floor, which is not a row anyone
     # wrote. Take the longest period that still explains the onsets, and
     # only then polish it: refining before this choice picks the shortest
     # divisor and never recovers, which is the same mistake wearing a
@@ -605,6 +601,19 @@ def infer_grid(notes, lpb: int = None):
     best_score = next(score for period, score in scored if period == best_period)
 
     best_period, best_score = _refine_period(onsets, best_period, best_score)
+
+    # A coarse scan can lock onto every third or fourth row. Its longer
+    # period drifts less in row units, but merges rapid notes on export.
+    # Recheck subdivisions at the *refined* tempo, longest first.
+    if best_score < 0.80:
+        anchor = best_period
+        for divisor in (2, 3, 4, 5, 6, 8):
+            candidate = anchor / divisor
+            if candidate < _MIN_ROW:
+                break
+            period, coverage = _refine_period(onsets, candidate, 0.0)
+            if coverage > best_score + GRID_EQUIVALENCE:
+                best_period, best_score = period, coverage
 
     if lpb is not None:
         return best_period, 60.0 / (best_period * lpb), lpb, best_score
@@ -770,7 +779,21 @@ def to_tracker(notes, info, grid, patch_names=None, title: str = "",
     if not row_seconds:
         raise ValueError("no grid could be inferred; too few notes")
 
-    events = to_events(notes, row_seconds, ticks_per_row, patch_names,
+    # Tracker cells hold a single command. A short gate rounded to its
+    # attack row would replace the attack with a cut. Schedule that cut
+    # before any retrigger on the following row. Keep source timing intact.
+    from copy import copy
+    attacks = {}
+    score_notes = []
+    for note in notes:
+        row = round(note.time / row_seconds)
+        if note.kind == "on":
+            attacks[note.channel] = row
+        elif note.kind == "off" and attacks.pop(note.channel, None) == row:
+            note = copy(note)
+            note.time = (row + 1) * row_seconds
+        score_notes.append(note)
+    events = to_events(score_notes, row_seconds, ticks_per_row, patch_names,
                        detected=info.get("vibrato"))
     meta = tracker_mod.Metadata()
     meta.bpm = round(bpm, 2)

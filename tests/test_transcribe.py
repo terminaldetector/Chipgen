@@ -478,3 +478,24 @@ def test_a_re_key_at_a_new_pitch_is_a_new_note():
                      for f in (1084, 1148))
     assert (on[0].note, on[0].octave) == first[:2]
     assert (on[1].note, on[1].octave) == second[:2]
+
+
+def test_refined_grid_recovers_triplet_subdivision_with_serial_writes():
+    # Three staggered writes per row. Timing drifts slightly in each phrase.
+    period = 0.11930
+    notes = [vt.Note(i * period + delay + 0.009 * math.sin(i / 37),
+                     'fm' + str(ch), 'on', 'D', 4)
+             for i in range(576)
+             for ch, delay in enumerate((0, .002, .005))]
+    found, _, _, coverage = vt.infer_grid(notes)
+    assert abs(found - period) < .00005
+    assert coverage > .60
+    assert len({round(n.time / found) for n in notes}) == 576
+
+
+def test_tracker_preserves_short_gates_and_following_retrigger():
+    notes = [vt.Note(0, 'fm0', 'on', 'D', 4), vt.Note(.02, 'fm0', 'off'),
+             vt.Note(.10, 'fm0', 'on', 'E', 4), vt.Note(.12, 'fm0', 'off')]
+    score = vt.to_tracker(notes, {'duration': .2}, (.1, 150, 4, 1))
+    assert 'D-4' in score and 'E-4' in score and '===' in score
+    assert notes[1].time == .02
