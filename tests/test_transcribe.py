@@ -499,3 +499,14 @@ def test_tracker_preserves_short_gates_and_following_retrigger():
     score = vt.to_tracker(notes, {'duration': .2}, (.1, 150, 4, 1))
     assert 'D-4' in score and 'E-4' in score and '===' in score
     assert notes[1].time == .02
+
+
+def test_export_splits_collisions_and_retains_tick_clock():
+    notes = [vt.Note(t, 'fm0', 'on', 'D', 4) for t in (0, .071, .149, .24)]
+    score = vt.to_tracker(notes, {'duration': .36}, (.12, 125, 4, 1))
+    events, meta = tracker.loads(score)
+    assert score.count('D-4') == 4
+    assert meta.lpb == 8
+    assert meta.ticks_per_second == 200
+    assert meta.ticks_per_row() == 12
+    assert abs(sum(e.ticks for e in events if isinstance(e, E.Wait))/200 - .30) < 1e-6

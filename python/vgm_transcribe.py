@@ -770,6 +770,24 @@ def _note_to_events(note):
     return []
 
 
+def export_subdivision(notes, row_seconds, ticks_per_row=24):
+    """Split colliding attacks, preferring the smallest equally effective split."""
+    onsets = [(n.channel, n.time / row_seconds) for n in notes if n.kind == "on"]
+    def cells(factor):
+        return {(ch, round(t * factor)) for ch, t in onsets}
+    initial = len(cells(1))
+    if initial == len(onsets):
+        return 1
+    best, count = 1, initial
+    for factor in (2, 3, 4):
+        if ticks_per_row % factor:
+            continue
+        resolved = len(cells(factor))
+        if resolved > count:
+            best, count = factor, resolved
+    return best
+
+
 def to_tracker(notes, info, grid, patch_names=None, title: str = "",
                ticks_per_row: int = 24):
     """The whole thing as tracker text, ready to render or read."""
@@ -778,6 +796,12 @@ def to_tracker(notes, info, grid, patch_names=None, title: str = "",
     row_seconds, bpm, lpb, coverage = grid
     if not row_seconds:
         raise ValueError("no grid could be inferred; too few notes")
+
+    base_seconds = row_seconds
+    split = export_subdivision(notes, row_seconds, ticks_per_row)
+    row_seconds /= split
+    lpb *= split
+    ticks_per_row //= split
 
     # Tracker cells hold a single command. A short gate rounded to its
     # attack row would replace the attack with a cut. Schedule that cut
@@ -799,6 +823,7 @@ def to_tracker(notes, info, grid, patch_names=None, title: str = "",
     meta.bpm = round(bpm, 2)
     meta.lpb = lpb
     meta.ticks_per_second = ticks_per_row / row_seconds
+    events.insert(0, events_mod.Tempo(ticks_per_second=meta.ticks_per_second))
     gd3 = info.get("gd3") or {}
     meta.title = title or gd3.get("title", "")
     meta.author = gd3.get("author", "")
@@ -810,7 +835,7 @@ def to_tracker(notes, info, grid, patch_names=None, title: str = "",
         f"{len([d for d in info.get('vibrato', ()) if d.kind == 'vibrato'])} "
         f"vibrato spans over "
         f"{info['duration']:.1f}s; the grid fits {coverage*100:.0f}% of the",
-        f"# onsets at {row_seconds*1000:.1f} ms per row.",
+        f"# onsets at {base_seconds*1000:.1f} ms per base row, export split x{split}.",
         f"# Vibrato is recovered with its measured depth and speed.",
         f"# Portamento and volume ramps are not recovered, and which drum",
         f"# a DAC hit was is not recoverable from a register log at all.",

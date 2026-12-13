@@ -1,4 +1,4 @@
-"""Cinder Spire. Six FM voices, PSG noise. All pitches in MIDI units."""
+"""Cinder Spire. Five FM voices, DAC drums, PSG noise. All pitches in MIDI units."""
 from pathlib import Path
 
 PITCH = 'C- C# D- D# E- F- F# G- G# A- A# B-'.split()
@@ -35,9 +35,9 @@ hymn = [
  [68,73,77,75], [72,68,63,68], [70,73,77,82], [79,76,72,76]]
 form = 'IAABCCDBADBZ'
 lines = ['title Cinder Spire','ticks 240','bpm 150','lpb 4',
-         'inst fm0 deep_bass','inst fm1 bass','inst fm2 brass',
-         'inst fm3 pluck_guitar','inst fm4 e_piano','inst fm5 square_lead',
-         'pan fm3 L','pan fm4 R','cols fm0 fm1 fm2 fm3 fm4 fm5 noise']
+         'inst fm0 deep_bass','inst fm1 square_lead','inst fm2 brass',
+         'inst fm3 pluck_guitar','inst fm4 e_piano',
+         'pan fm3 L','pan fm4 R','cols fm0 dac fm2 fm3 fm4 fm1 noise']
 order = []
 history = {}
 for s, part in enumerate(form):
@@ -71,27 +71,31 @@ for s, part in enumerate(form):
             soft = (s==0 and b<4) or s==4
             end = part=='Z' and b>=6
             if t in ((0,8) if soft else (0,3,6,8,10,13) if b%2 else (0,2,5,8,11,14)):
-                low = tone(bass+(12 if t in (3,10,14) else 7 if t==6 else 0),99)
+                low = tone(bass+(12 if t in (3,10,14) else 7 if t==6 else 0),111)
             elif t in (4,7,12,15):
                 low = OFF
             if not soft:
-                if t in (0,8,6 if b%2 else 11) or (part=='D' and t in (3,14)):
-                    hit = 'A-2:125/2FF/A0F'
-                elif t in (4,12):
-                    hit,noise = 'G-3:99/2F0/A0F','w1:10'
-                elif t%2==0:
-                    noise='w0:14'
-                if t%2:
+                kicks = (0,6,8,11) if b%2 else (0,3,8,14)
+                if part=='D':
+                    kicks = (0,2,6,8,10,14)
+                if t in kicks:
+                    hit='kick:0.94'
+                if t in (4,12):
+                    hit='snare@A-2:0.91'
+                if t%2==0:
+                    noise='w0:12' if t%4==2 else 'w0:14'
+                else:
                     noise=OFF
-                if t in (2,5,10,13) and hit==HOLD:
-                    hit=OFF
                 if b%4==3 and t>=12:
-                    hit=tone([55,52,48,43][t-12],114)+'/2D0'
-                    noise='w1:10' if t%2==0 else OFF
+                    hit=['snare:0.84','tom@G-3:0.76','tom@E-3:0.8','tom@B-2:0.86'][t-12]
+                if b==7 and t==10:
+                    hit='snare:0.41'
+            if soft and t==0:
+                noise=OFF
             if t in melody:
                 p = melody[t] + (0 if part in 'DI' else shift)
                 history[i] = p
-                lead = tone(p,70 if part=='I' else 76) + ('/424' if t==0 and part!='I' else '')
+                lead = tone(p,60 if part=='I' else 63) + ('/424' if t==0 and part!='I' else '')
             if part=='I' or s in (2,8):
                 # Echo the actual note onsets across bar lines.
                 if i-1 in history:
@@ -99,14 +103,14 @@ for s, part in enumerate(form):
                 if i-3 in history:
                     right=tone(history[i-3],40)
                 if t in (0,8) and b>=4:
-                    answer=tone(chord[1],52)
+                    answer=tone(chord[1],40)
             else:
                 if t%2==0:
-                    left=tone(run[t//2],60)
+                    left=tone(run[t//2],47)
                 if t in (0,8):
-                    right=tone(chord[1 if t==0 else 2],68)
+                    right=tone(chord[1 if t==0 else 2],48)
                 if part=='B' and t in melody:
-                    answer=tone(max(x for x in chord+[centre-5] if x<=p-3),58)
+                    answer=tone(max(x for x in chord+[centre-5] if x<=p-3),44)
                 elif part=='D' and t%4==0:
                     answer=tone(chord[3]+(third if t==8 else 0),69)
                 elif t-2 in melody:
@@ -115,32 +119,42 @@ for s, part in enumerate(form):
                 lead = OFF
             if s==7 and b in (0,2,4,6):
                 # The reprise opens with a sustained note against broken chords.
-                lead = tone(phrase[0]-12,82)+'/435' if t==0 else (
-                    tone(phrase[4],75) if t==10 else HOLD)
+                lead = tone(phrase[0]-12,68)+'/435' if t==0 else (
+                    tone(phrase[4],64) if t==10 else HOLD)
             if s==10 and b in (2,3,6):
                 # Contrary motion in the last refrain.
                 j = t//2
                 if t%2==0:
-                    lead = tone(run[7-j]+12,74)
+                    lead = tone(run[7-j]+12,60)
                     answer = tone(run[j],55)
                 else:
                     lead = answer = HOLD
             if s==9 and b in (2,3,6) and t in (3,6,9,11,14):
-                hit = tone([43,50,48,43,38][(3,6,9,11,14).index(t)],112)+'/2BB'
+                hit = 'tom:0.68'
             if s in (1,5,7) and b%2 and t>=8:
                 lead = OFF if t==8 else HOLD
-                answer = tone(melody[t],79) if t in melody else HOLD
+                answer = tone(melody[t],62) if t in melody else HOLD
             if s==9 and b==7 and t>=10:
                 low,hit,lead,left,right,answer,noise=[OFF]*7
             if end:
                 low,hit,left,right,answer,noise=[HOLD]*6
                 if t==0:
-                    low,hit,left,right,answer,noise=(tone(bass,110),'A-2:127/2FF',tone(chord[2],70),
+                    low,hit,left,right,answer,noise=(tone(bass,110),'kick:0.98',tone(chord[2],70),
                                                     tone(chord[1],74),tone(chord[3],61),'w1:9')
                 if t==2:
                     hit=noise=OFF
                 if b==7 and t>=8:
                     low,hit,lead,left,right,answer,noise=[OFF]*7
+            if hit==OFF:
+                hit=HOLD
+            if s in (1,3,8) and b in (0,2,4,6):
+                # Sustained brass, then a short rising pickup.
+                lead = {0:tone(phrase[0],66)+'/445', 6:tone(phrase[2],65)+'/3F0',
+                        10:OFF, 12:tone(phrase[4],58),14:tone(phrase[5],62)}.get(t,HOLD)
+                if s==1:
+                    answer = OFF if t==0 else HOLD
+            if s==4 and b<4:
+                left = OFF if t==0 else HOLD
             lines.append(' '.join([low,hit,lead,left,right,answer,noise]))
 lines.extend(['order '+' '.join(order),'end'])
 Path(__file__).with_name('CinderSpire.trk').write_text('\n'.join(lines)+'\n')
