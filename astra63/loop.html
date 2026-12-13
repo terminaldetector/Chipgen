@@ -2,7 +2,7 @@
 <title>Chipgen • Astra 63</title>
 <style>body{background:#121526;color:#f4eee1;font:18px system-ui;max-width:620px;margin:12vh auto;padding:20px}h1{color:#ffcd76}audio,select{width:100%;margin:16px 0}input,select,button{font:inherit;background:#242946;border:1px solid #7581a7;color:inherit;padding:8px;border-radius:6px}input{width:75px}button{cursor:pointer;color:#9fe8d1}p{color:#aebbd9}</style>
 <h1>Chipgen / Astra 63</h1>
-<select id="track" aria-label="Track"><option value="SunlitOrchard">MD • Sunlit Orchard</option><option value="FerricRun">MD • Ferric Run</option><option value="RainRelay">NES • Rain Relay</option><option value="Bathysphere">IT • Bathysphere</option></select>
+<select id="track" aria-label="Track"><option value="LowOrbit">IT • Low Orbit</option><option value="NightShift">MD • Night Shift</option><option value="OrbitAB">A/B • Bathysphere → Low Orbit</option><option value="ShiftAB">A/B • Ferric Run → Night Shift</option><option value="SunlitOrchard">MD • Sunlit Orchard</option><option value="FerricRun">MD • Ferric Run</option><option value="RainRelay">NES • Rain Relay</option><option value="Bathysphere">IT • Bathysphere</option></select>
 <audio controls id="player"></audio>
 <label>От / In <input id="lo" type="number" min="0" value="15" step=".1"></label>
 <label>До / Out <input id="hi" type="number" min="0" value="30" step=".1"></label>
@@ -15,6 +15,9 @@ let active=false,start,end
 let blob,version=0
 async function load(){
   const request=++version,url='../output/'+track.value+'.wav'
+  const comparison=track.value.endsWith('AB')
+  el('lo').value=comparison?0:15
+  el('hi').value=comparison?12.5:30
   active=false;a.pause();a.removeAttribute('src');a.load()
   if(blob)URL.revokeObjectURL(blob)
   el('msg').textContent='Секунды / Seconds'
